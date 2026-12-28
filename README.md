@@ -1,43 +1,40 @@
 # Havoc UI
 
-### **Version:** 0.0.1
+### **Version:** 0.0.2
 
 Havoc UI is a C++ wrapper library that aims to make Dear ImGui widgets easier to configure and compose while keeping Dear ImGui as the underlying rendering API.
 
-## Repository layout
+## Requirements
+
+- Coming Soon
+
+## How to use
+
+- Coming Soon
+
+## Repo layout
 
 ```text
 havoc-ui/
-├── imgui/       # Dear ImGui source and license
-├── src/         # Havoc UI wrapper headers
+├── backend/                 # Window and ImGui/DirectX 11 setup
+│   ├── Context.hpp
+│   └── Window.hpp
+├── components/              # Havoc UI widget headers
 │   ├── button/
+│   │   ├── Button.hpp
+│   │   └── variants/
+│   │       ├── ImageButton.hpp
+│   │       └── TextButton.hpp
+│   ├── font/
 │   ├── image/
-│   ├── text/
-│   └── ...
-├── test/        # Tests and integration examples
+│   ├── progressBar/
+│   ├── rectangle/
+│   └── text/
+├── imgui/                   # Dear ImGui source and license
+├── test/                    # Tests
+├── global.hpp               # Shared types, defaults, and DirectX state
+├── havocUI.hpp              # Umbrella include for the library
 └── README.md
-```
-
-## Requirements
-
-- to be decided
-
-## Using the library
-
-Add the repository root to your compiler include paths so wrapper and Dear ImGui headers can be resolved. For example:
-
-```cpp
-#include "src/global.hpp"
-#include "src/button/Button.hpp"
-
-// Call this between ImGui::NewFrame() and ImGui::Render().
-Button button;
-button.setBounds({200.0f, 40.0f, 20.0f, 20.0f});
-button.backgroundColor = {0.2f, 0.5f, 0.8f, 1.0f};
-button.onClick = []() {
-    // Handle the click.
-};
-button.draw();
 ```
 
 ## License and attribution
