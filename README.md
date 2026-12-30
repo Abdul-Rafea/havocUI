@@ -1,4 +1,4 @@
-<img src="assets/havocUI-logo.png" alt="Logo" width="150">
+<img src="assets/havocUI-logo.png" alt="Logo" width="100">
 
 # Havoc UI
 
