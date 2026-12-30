@@ -6,6 +6,7 @@
 #include "../../global.hpp"
 
 namespace havocUI {
+    // Draws a styled, fixed-size ImGui button and invokes onClick when pressed.
     class Button {
     private:
         Bounds bounds = DEFAULT_BOUNDS;
@@ -32,7 +33,7 @@ namespace havocUI {
             PushStyleColor(ImGuiCol_ButtonHovered, hoverColor);
             PushStyleColor(ImGuiCol_ButtonActive, clickColor);
 
-            // Draw button and handle click
+            // The hidden label lets this component supply its own dimensions and style.
             bool button = ImGui::Button("##button", ImVec2(bounds.width, bounds.height));
             if (button && onClick) {
                 onClick();

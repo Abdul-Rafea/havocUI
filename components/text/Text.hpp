@@ -6,6 +6,7 @@
 #include "../../global.hpp"
 
 namespace havocUI {
+    // Draws text at local coordinates; a null font uses ImGui's current default.
     class Text {
     private:
         Coords coords = DEFAULT_COORDS;
@@ -13,7 +14,7 @@ namespace havocUI {
     public:
         std::string text = DEFAULT_TEXT;
         Color color = DEFAULT_COLOR;
-        ImFont* font; // deafult value to be decided
+        ImFont* font = nullptr;
 
         // Methods
         void setCoords(const Coords& coords) {
@@ -25,11 +26,11 @@ namespace havocUI {
 
             SetCursorPos(ImVec2(coords.x, coords.y));
             PushStyleColor(ImGuiCol_Text, color);
-            PushFont(font);
+            if (font) PushFont(font);
 
             TextUnformatted(text.c_str());
 
-            PopFont();
+            if (font) PopFont();
             PopStyleColor();
         }
     };

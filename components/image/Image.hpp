@@ -12,6 +12,7 @@
 #include "../../global.hpp"
 
 namespace havocUI {
+    // Loads a file through WIC and uploads its pixels as a DirectX texture.
     class Image {
     private:
         Bounds bounds = {100.0f, 100.0f, 0.0f, 0.0f};
@@ -21,7 +22,8 @@ namespace havocUI {
         bool loadImageTexture(const wchar_t* filePath) {
             using Microsoft::WRL::ComPtr;
 
-            if (!g_device || !image) return false;
+            // Image textures can only be created after the framework has a D3D device.
+            if (!g_device) return false;
 
             ComPtr<IWICImagingFactory> wic;
             if (FAILED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&wic))))
@@ -101,6 +103,10 @@ namespace havocUI {
 
         void release() {
             image.Reset();
+        }
+
+        bool isLoaded() const {
+            return image.Get() != nullptr;
         }
     };
 }

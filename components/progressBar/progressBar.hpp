@@ -6,6 +6,7 @@
 #include "../../global.hpp"
 
 namespace havocUI {
+    // Progress is measured in elapsed seconds and normalized by duration when drawn.
     class ProgressBar {
     private:
         Bounds bounds = DEFAULT_BOUNDS;
@@ -36,7 +37,7 @@ namespace havocUI {
             PushStyleColor(ImGuiCol_PlotHistogram, progressColor);
             
             ImGui::ProgressBar(
-                std::clamp(progress / duration, 0.0f, 1.0f),
+                duration > 0.0f ? std::clamp(progress / duration, 0.0f, 1.0f) : 0.0f,
                 ImVec2(bounds.width, bounds.height),
                 ""
             );

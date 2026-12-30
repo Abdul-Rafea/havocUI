@@ -3,6 +3,8 @@
 #include <windows.h>
 #include <string>
 
+#include "../global.hpp"
+
 namespace havocUI {
     class Window {
     public:
@@ -13,7 +15,7 @@ namespace havocUI {
         float height;
         
         Window(WNDPROC windowProc, HINSTANCE hInstance, const std::wstring& className, const std::wstring& windowName) {
-            // Create window clas
+            // Register the callback that receives input and close messages.
             WNDCLASSEXW wc = {};
                 wc.cbSize = sizeof(WNDCLASSEXW);
                 wc.style = CS_CLASSDC;
@@ -24,20 +26,25 @@ namespace havocUI {
 
                 RegisterClassExW(&wc);
 
-            // Create handle
+            // Create a standard window so the user can resize or close the app.
             hwnd = CreateWindowExW(
                 0,
                 className.c_str(),
                 windowName.c_str(),
-                WS_POPUP | WS_VISIBLE,
+                WS_OVERLAPPEDWINDOW | WS_VISIBLE,
                 CW_USEDEFAULT, CW_USEDEFAULT, 1280, 720,
                 nullptr, nullptr, hInstance, nullptr
             );
 
-            // Get screen bounds
+            // Store client dimensions, excluding the title bar and window borders.
             RECT clientRect = {};
-            width = clientRect.right - clientRect.left;
-            height = clientRect.bottom - clientRect.top;
+            if (hwnd && GetClientRect(hwnd, &clientRect)) {
+                width = static_cast<float>(clientRect.right - clientRect.left);
+                height = static_cast<float>(clientRect.bottom - clientRect.top);
+            } else {
+                width = 0.0f;
+                height = 0.0f;
+            }
 
             // Set variables
             this->hInstance = hInstance;

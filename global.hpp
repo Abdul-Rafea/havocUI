@@ -7,10 +7,10 @@
 #include "imgui/imgui.h"
 
 namespace havocUI {
-    // Alias
+    // Shared widget color type.
     using Color = ImVec4;
 
-    // Structs
+    // Widget layout values are expressed in pixels.
     struct Size {
         float width;
         float height;
@@ -35,14 +35,14 @@ namespace havocUI {
         float bottom;
     };
 
-    // Default values
+    // Defaults keep components usable before callers customize their appearance.
     const Size DEFAULT_SIZE = {0.0f, 0.0f};
     const Coords DEFAULT_COORDS = {0.0f, 0.0f};
     const Bounds DEFAULT_BOUNDS = {0.0f, 0.0f, 0.0f, 0.0f,};
     const ImVec4 DEFAULT_COLOR = {0.0f, 0.0f, 0.0f, 1.0f};
     const std::string DEFAULT_TEXT = "text";
 
-    // DirectX 11 state
+    // One active Context owns these shared DirectX resources at a time.
     inline Microsoft::WRL::ComPtr<ID3D11Device> g_device;
     inline Microsoft::WRL::ComPtr<ID3D11DeviceContext> g_context;
     inline Microsoft::WRL::ComPtr<IDXGISwapChain> g_swapChain;

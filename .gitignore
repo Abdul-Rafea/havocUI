@@ -1,5 +1,8 @@
 #ignore Folders
 .vscode/
+build/
 
 # Ignore Files
 *.exe
+
+# & 'C:\Program Files\CMake\bin\cmake.exe' --build build --config Debug --target havocUI_amalgamate

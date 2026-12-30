@@ -4,11 +4,12 @@
 #include "../../text/Text.hpp"
 
 namespace havocUI {
+    // Combines Text and Button; padding expands the hit target around the text.
     class TextButton {
     public:
         Text text;
         Button button;
-        Padding padding;
+        Padding padding = {};
 
         // Methods
         void setBounds(const Bounds& bounds) {
@@ -24,8 +25,9 @@ namespace havocUI {
         }
 
         void draw() {
-            text.draw();
+            // Draw the background first so the label remains visible on top.
             button.draw();
+            text.draw();
         }
     };
 }

@@ -1,0 +1,36 @@
+#pragma once
+
+#include <functional>
+#include <string>
+
+// Public umbrella: include the framework API and component types from one place.
+#include "imgui/imgui.h"
+
+// Shared alias, structs, constants
+#include "global.hpp"
+
+// Backend
+#include "backend/DirectX11Context.hpp"
+#include "backend/ImGuiContext.hpp"
+#include "backend/Context.hpp"
+#include "backend/ComScope.hpp"
+#include "backend/Window.hpp"
+
+// Components
+#include "components/button/Button.hpp"
+#include "components/button/variants/ImageButton.hpp"
+#include "components/button/variants/TextButton.hpp"
+
+#include "components/image/Image.hpp"
+
+#include "components/text/Text.hpp"
+
+#include "components/font/Font.hpp"
+
+#include "components/rectangle/Rectangle.hpp"
+#include "components/progressBar/progressBar.hpp"
+
+namespace havocUI {
+    // Creates the native window and render loop, then invokes drawUI once per frame.
+    int run(const std::wstring& windowName, const std::function<void()>& drawUI);
+}
